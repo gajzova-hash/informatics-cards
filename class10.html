@@ -1,75 +1,111 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8"><title>10 Класс — Памятки ЕГЭ</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Класс — Подготовка к ЕГЭ (База)</title>
     <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; margin: 0; padding: 0; color: #333; }
-        .nav { background: #2c3e50; padding: 15px; display: flex; justify-content: center; gap: 15px; }
-        .nav a { color: #fff; text-decoration: none; font-weight: bold; padding: 8px 16px; border-radius: 4px; }
-        .nav a:hover { background: #34495e; }
-        .nav a.active { background: #E91E63; }
-        h1 { text-align: center; color: #2c3e50; margin-top: 25px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; max-width: 1400px; margin: 25px auto; padding: 0 20px; }
-        .card { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; border-top: 5px solid #E91E63; }
-        .badge { align-self: flex-start; padding: 4px 10px; font-size: 10px; font-weight: bold; border-radius: 20px; margin-bottom: 12px; color: #fff; background: #E91E63; text-transform: uppercase; }
-        h3 { margin: 0 0 10px 0; font-size: 16px; color: #2c3e50; border-bottom: 1px dashed #eee; padding-bottom: 5px; }
-        p { margin: 0 0 8px 0; font-size: 14px; line-height: 1.4; }
-        pre { background: #272822; color: #f8f8f2; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 12px; overflow-x: auto; margin: 8px 0; white-space: pre; }
-        .ico { margin-top: auto; text-align: right; font-size: 24px; opacity: 0.8; }
+        :root { --bg: #FFFDF7; --dark: #1E293B; --yellow: #FFD23F; --clr: #EF4444; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--dark); margin: 0; padding: 0; line-height: 1.45; }
+        header { background: #FFF; border-bottom: 3px solid var(--dark); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 100; }
+        .logo { display: flex; align-items: center; font-size: 22px; font-weight: 900; text-decoration: none; color: var(--dark); }
+        .eyes { display: inline-flex; gap: 3px; margin: 0 3px; }
+        .eye { width: 22px; height: 26px; background: #FFF; border: 3px solid var(--dark); border-radius: 50%; position: relative; overflow: hidden; }
+        .pupil { width: 9px; height: 9px; background: var(--dark); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        nav { display: flex; flex-wrap: wrap; gap: 6px; }
+        nav a { text-decoration: none; color: var(--dark); font-weight: 700; padding: 7px 11px; border-radius: 8px; border: 2px solid transparent; font-size: 14px; }
+        nav a:hover { background: #F1F5F9; border-color: var(--dark); }
+        nav a.active { background: var(--clr); color: #FFF; border-color: var(--dark); }
+        .cta { background: var(--yellow); color: var(--dark); font-weight: 800; text-decoration: none; padding: 9px 16px; border-radius: 10px; border: 3px solid var(--dark); box-shadow: 3px 3px 0 var(--dark); font-size: 14px; }
+        h1 { text-align: center; margin: 30px 15px 15px; font-size: 28px; font-weight: 900; }
+        .theory-banner { text-align: center; margin: 0 20px 25px; }
+        .btn-theory { display: inline-block; background: var(--clr); color: #FFF; text-decoration: none; font-weight: 800; font-size: 16px; padding: 13px 26px; border-radius: 12px; border: 3px solid var(--dark); box-shadow: 4px 4px 0 var(--dark); transition: 0.15s; }
+        .btn-theory:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--dark); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; max-width: 1400px; margin: 20px auto; padding: 0 20px; }
+        .card { background: #FFF; border-radius: 14px; padding: 18px; border: 3px solid var(--dark); border-top: 8px solid var(--clr); box-shadow: 5px 5px 0 var(--dark); display: flex; flex-direction: column; transition: 0.2s; }
+        .card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--dark); }
+        .badge { align-self: flex-start; padding: 4px 10px; font-size: 11px; font-weight: 800; border-radius: 7px; margin-bottom: 10px; color: #FFF; background: var(--clr); border: 2px solid var(--dark); text-transform: uppercase; }
+        h3 { margin: 0 0 8px; font-size: 16.5px; border-bottom: 2px dashed #E2E8F0; padding-bottom: 5px; }
+        p { margin: 0 0 8px; font-size: 14px; }
+        pre { background: #1E293B; color: #F8FAFC; padding: 10px; border-radius: 8px; font-family: 'Consolas', monospace; font-size: 12.5px; overflow-x: auto; margin: 8px 0; }
+        .ico { margin-top: auto; text-align: right; font-size: 24px; }
+        footer { text-align: center; padding: 25px; margin-top: 40px; border-top: 3px solid var(--dark); background: #FFF; font-weight: 600; }
+        @media print { header, footer, .theory-banner { display: none; } .card { box-shadow: none; break-inside: avoid; } }
     </style>
 </head>
 <body>
-        <div class="nav">
+
+<header>
+    <a href="index.html" class="logo">ИНФ<span class="eyes"><span class="eye"><span class="pupil"></span></span><span class="eye"><span class="pupil"></span></span></span>РМАТИКА</a>
+    <nav>
         <a href="index.html">🏠 Главная</a>
-        <a href="class6.html">🐢 6 Класс</a>
-        <a href="class7.html">📘 7 Класс</a>
-        <a href="class8.html">📗 8 Класс</a>
-        <a href="class9.html">🟧 9 Класс</a>
-        <a href="class10.html"class="active">🟥 10 Класс (ЕГЭ)</a>
-        <a href="class11.html">🟣 11 Класс (ЕГЭ)</a>
-    </div>
+        <a href="class6.html">6 Класс</a>
+        <a href="class7.html">7 Класс</a>
+        <a href="class8.html">8 Класс</a>
+        <a href="class9.html">9 Класс</a>
+        <a href="class10.html" class="active">10 Класс</a>
+        <a href="class11.html">11 Класс</a>
+    </nav>
+    <a href="ege-theory.html" class="cta">📚 Вся теория ЕГЭ →</a>
+</header>
 
-    <h1>🟥 Памятки для 10 класса (Подготовка к ЕГЭ)</h1>
-    <div class="grid">
-        <div class="card"><div class="badge">Памятка №1</div><h3>Файлы (ЕГЭ 17, 24)</h3><pre># Строка (Задание 24):
-s = open('24.txt').readline()
+<h1>🟥 Памятки для 10 класса (Подготовка к ЕГЭ)</h1>
 
-# Числа построчно (Задание 17):
-a = [int(x) for x in open('17.txt')]</pre><p>Менеджер закроет сам: <code>with open('17.txt') as f:</code></p><div class="ico">📂</div></div>
-        <div class="card"><div class="badge">Памятка №2</div><h3>Множества (set)</h3><p>• Хранит только <b>уникальные элементы</b> (без дубликатов).</p><p>• <code>my_set = set()</code> — создание, <code>my_set.add(x)</code> — добавление.</p><p>• Поиск <code>if x in my_set:</code> работает в памяти мгновенно.</p><p>• <i>ЕГЭ:</i> подсчет уникальных символов, сумм пар.</p><div class="ico">💎</div></div>
-        <div class="card"><div class="badge">Памятка №3</div><h3>Словари (dict)</h3><p>• Структура «Ключ : Значение». Создание: <code>d = {}</code></p><p>• Запись: <code>d['A'] = 1</code> | Безопасное чтение: <code>d.get(key, 0)</code>.</p><p>• <i>ЕГЭ:</i> частотный анализ букв в файле.</p><div class="ico">📖</div></div>
-        <div class="card"><div class="badge">Памятка №4</div><h3>Сортировка данных</h3><p>• <code>a.sort()</code> — сортирует исходный список на месте.</p><p>• <code>b = sorted(a)</code> — возвращает новый список.</p><p>• По убыванию: <code>reverse=True</code>.</p><p>• Сложная по лямбде: <code>a.sort(key=lambda x: (x, -x))</code>.</p><div class="ico">📊</div></div>
-        <div class="card"><div class="badge">Памятка №5</div><h3>SS на ЕГЭ (Задание 14)</h3><pre># Из любой СС в 10-ичную:
-print(int('A1', 16)) # 161
+<div class="theory-banner">
+    <a href="ege-theory.html" class="btn-theory">📚 Открыть полный справочник теории для ЕГЭ (Логика, Комбинаторика, Excel, Python) →</a>
+</div>
 
-# 10 в 5-ричную СС:
-n = 125
-res = ''
-while n > 0:
-    res = str(n % 5) + res
-    n //= 5</pre><div class="ico">🔀</div></div>
-        <div class="card"><div class="badge">Памятка №6</div><h3>itertools (Задание 8)</h3><pre>from itertools import *
-# Слова с повторениями букв:
-for p in product('АБВ', repeat=4):
-    w = ''.join(p)
+<div class="grid">
+    <div class="card"><div class="badge">Памятка №1</div><h3>Чтение данных из файла (№17, №24)</h3><p>Контекстный менеджер <code>with</code> сам закроет файл после чтения:</p><pre>with open('17.txt') as f:
+    a = [int(x) for x in f]</pre><div class="ico">📂</div></div>
+    <div class="card"><div class="badge">Памятка №2</div><h3>Таблицы истинности (ЕГЭ №2)</h3><p>Перебор всех логических значений с помощью вложенных циклов:</p><pre>print("x y z w")
+for x in 0, 1:
+    for y in 0, 1:
+        for z in 0, 1:
+            for w in 0, 1:
+                f = (x <= y) and (z == (not w))
+                if f: print(x, y, z, w)</pre><div class="ico">📊</div></div>
+    <div class="card"><div class="badge">Памятка №3</div><h3>Алгоритм для числа (ЕГЭ №5)</h3><p>Перевод в двоичную систему, дописывание битов и перевод обратно в 10-ю:</p><pre>for n in range(1, 100):
+    b = bin(n)[2:]
+    b += str(b.count('1') % 2)
+    r = int(b, 2)</pre><div class="ico">⚙️</div></div>
+    <div class="card"><div class="badge">Памятка №4</div><h3>Комбинаторика (ЕГЭ №8)</h3><p>Модуль <code>itertools</code> для генерации всех слов и перестановок:</p><pre>from itertools import product, permutations
+for p in product('АБВГ', repeat=4):
+    s = ''.join(p)</pre><div class="ico">🔠</div></div>
+    <div class="card"><div class="badge">Памятка №5</div><h3>Множества (set)</h3><p>Хранят только уникальные элементы без дубликатов. Мгновенный поиск!</p><pre>s = set([1, 2, 2, 3, 3]) # {1, 2, 3}
+s.add(4)
+print(len(s)) # 4</pre><div class="ico">🎯</div></div>
+    <div class="card"><div class="badge">Памятка №6</div><h3>Словари (dict)</h3><p>Хранят пары <code>ключ: значение</code>. Удобны для подсчета частоты символов:</p><pre>d = {}
+for ch in "АБРАКАДАБРА":
+    d[ch] = d.get(ch, 0) + 1</pre><div class="ico">📖</div></div>
+    <div class="card"><div class="badge">Памятка №7</div><h3>Редактор строк (ЕГЭ №12)</h3><p>Замена подстроки строго <strong>один раз</strong> за проход цикла (третий аргумент <code>1</code>):</p><pre>while '111' in s:
+    s = s.replace('111', '2', 1)</pre><div class="ico">🔄</div></div>
+    <div class="card"><div class="badge">Памятка №8</div><h3>Перевод в любую СС (ЕГЭ №14)</h3><p>Универсальный алгоритм перевода числа <code>x</code> в систему с основанием <code>base</code>:</p><pre>def to_base(x, base):
+    res = ''
+    while x > 0:
+        res = str(x % base) + res
+        x //= base
+    return res</pre><div class="ico">🔢</div></div>
+    <div class="card"><div class="badge">Памятка №9</div><h3>Логические отрезки и ДЕЛ (ЕГЭ №15)</h3><p>Функция <code>all()</code> проверяет, что условие выполняется для всех <code>x</code>:</p><pre>for a in range(1, 200):
+    if all((x % a == 0) <= ((x % 6 == 0) <= (x % 4 != 0)) for x in range(1, 1000)):
+        print(a)</pre><div class="ico">🧩</div></div>
+    <div class="card"><div class="badge">Памятка №10</div><h3>Обработка пар элементов (ЕГЭ №17)</h3><p>Перебор соседних элементов списка через <code>zip</code> или индексы:</p><pre>for i in range(len(a) - 1):
+    if (a[i] + a[i+1]) % 5 == 0:
+        cnt += 1</pre><div class="ico">🔗</div></div>
+</div>
 
-# Перестановки без повторений:
-for p in permutations('КРОТ'):
-    w = ''.join(p)</pre><div class="ico">🎲</div></div>
-        <div class="card"><div class="badge">Памятка №7</div><h3>Делители за SQRT(N)</h3><pre>import math
-n = 200000
-divs = set()
-for d in range(1, int(math.sqrt(n)) + 1):
-    if n % d == 0:
-        divs.add(d)
-        divs.add(n // d)</pre><p>• <i>ЕГЭ 25:</i> Оптимальный перебор до корня.</p><div class="ico">🧮</div></div>
-        <div class="card"><div class="badge">Памятка №8</div><h3>Срезы для ЕГЭ</h3><p>• Проверка строки/списка на палиндром: <code>if s == s[::-1]:</code></p><p>• Извлечь элементы на четных позициях: <code>a[::2]</code>.</p><p>• Мгновенно отсекает лишние куски строк при поиске подстрок в Задании 24.</p><div class="ico">✂️</div></div>
-        <div class="card"><div class="badge">Памятка №9</div><h3>Длинная арифметика</h3><p>• Python автоматически поддерживает длинную арифметику на уровне ядра.</p><p>• Выражения типа <code>3**2000 + 5**300</code> считаются абсолютно точно.</p><p>• Подсчет цифр в числе через строку: <code>str(выражение).count('9')</code>.</p><div class="ico">♾️</div></div>
-        <div class="card"><div class="badge">Памятка №10</div><h3>Списочные выражения</h3><pre># Данные из файла одной строкой с фильтром:
-nums = [int(x) for x in open('17.txt') if int(x) % 2 == 0]
+<footer>Разработчик справочника: <strong>Гаязова Э.В.</strong> | © 2026 Все права защищены.</footer>
 
-# Матрица 10х10 из нулей:
-matrix = [[0]*10 for _ in range(10)]</pre><div class="ico">⚡</div></div>
-    </div>
+<script>
+document.addEventListener('mousemove', e => {
+    document.querySelectorAll('.eye').forEach(eye => {
+        const r = eye.getBoundingClientRect();
+        const a = Math.atan2(e.clientY - (r.top + r.height/2), e.clientX - (r.left + r.width/2));
+        const d = Math.min(4, Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2)));
+        eye.querySelector('.pupil').style.transform = `translate(calc(-50% + ${Math.cos(a)*d}px), calc(-50% + ${Math.sin(a)*d}px))`;
+    });
+});
+</script>
 </body>
 </html>

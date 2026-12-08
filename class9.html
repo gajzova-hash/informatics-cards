@@ -1,87 +1,129 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8"><title>9 Класс — Памятки</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9 Класс — Программирование Python (ОГЭ)</title>
     <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; margin: 0; padding: 0; color: #333; }
-        .nav { background: #2c3e50; padding: 15px; display: flex; justify-content: center; gap: 15px; }
-        .nav a { color: #fff; text-decoration: none; font-weight: bold; padding: 8px 16px; border-radius: 4px; }
-        .nav a:hover { background: #34495e; }
-        .nav a.active { background: #FF9800; }
-        h1 { text-align: center; color: #2c3e50; margin-top: 25px; }
+        :root { --bg: #FFFDF7; --dark: #1E293B; --yellow: #FFD23F; --clr: #F97316; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--dark); margin: 0; padding: 0; line-height: 1.45; }
+        header { background: #FFF; border-bottom: 3px solid var(--dark); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 100; }
+        .logo { display: flex; align-items: center; font-size: 22px; font-weight: 900; text-decoration: none; color: var(--dark); }
+        .eyes { display: inline-flex; gap: 3px; margin: 0 3px; }
+        .eye { width: 22px; height: 26px; background: #FFF; border: 3px solid var(--dark); border-radius: 50%; position: relative; overflow: hidden; }
+        .pupil { width: 9px; height: 9px; background: var(--dark); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        nav { display: flex; flex-wrap: wrap; gap: 6px; }
+        nav a { text-decoration: none; color: var(--dark); font-weight: 700; padding: 7px 11px; border-radius: 8px; border: 2px solid transparent; font-size: 14px; }
+        nav a:hover { background: #F1F5F9; border-color: var(--dark); }
+        nav a.active { background: var(--clr); color: #FFF; border-color: var(--dark); }
+        .cta { background: var(--yellow); color: var(--dark); font-weight: 800; text-decoration: none; padding: 9px 16px; border-radius: 10px; border: 3px solid var(--dark); box-shadow: 3px 3px 0 var(--dark); font-size: 14px; }
+        h1 { text-align: center; margin: 30px 15px 10px; font-size: 28px; font-weight: 900; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; max-width: 1400px; margin: 25px auto; padding: 0 20px; }
-        .card { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; border-top: 5px solid #FF9800; }
-        .badge { align-self: flex-start; padding: 4px 10px; font-size: 10px; font-weight: bold; border-radius: 20px; margin-bottom: 12px; color: #fff; background: #FF9800; text-transform: uppercase; }
-        h3 { margin: 0 0 10px 0; font-size: 16px; color: #2c3e50; border-bottom: 1px dashed #eee; padding-bottom: 5px; }
-        p { margin: 0 0 8px 0; font-size: 14px; line-height: 1.4; }
-        pre { background: #272822; color: #f8f8f2; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 12px; overflow-x: auto; margin: 8px 0; white-space: pre; }
-        .ico { margin-top: auto; text-align: right; font-size: 24px; opacity: 0.8; }
+        .card { background: #FFF; border-radius: 14px; padding: 18px; border: 3px solid var(--dark); border-top: 8px solid var(--clr); box-shadow: 5px 5px 0 var(--dark); display: flex; flex-direction: column; transition: 0.2s; }
+        .card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--dark); }
+        .badge { align-self: flex-start; padding: 4px 10px; font-size: 11px; font-weight: 800; border-radius: 7px; margin-bottom: 10px; color: #FFF; background: var(--clr); border: 2px solid var(--dark); text-transform: uppercase; }
+        h3 { margin: 0 0 8px; font-size: 16.5px; border-bottom: 2px dashed #E2E8F0; padding-bottom: 5px; }
+        p { margin: 0 0 8px; font-size: 14px; }
+        pre { background: #1E293B; color: #F8FAFC; padding: 10px; border-radius: 8px; font-family: 'Consolas', monospace; font-size: 12.5px; overflow-x: auto; margin: 8px 0; }
+        .ico { margin-top: auto; text-align: right; font-size: 24px; }
+        footer { text-align: center; padding: 25px; margin-top: 40px; border-top: 3px solid var(--dark); background: #FFF; font-weight: 600; }
+        @media print { header, footer { display: none; } .card { box-shadow: none; break-inside: avoid; } }
     </style>
 </head>
 <body>
-        <div class="nav">
+
+<header>
+    <a href="index.html" class="logo">ИНФ<span class="eyes"><span class="eye"><span class="pupil"></span></span><span class="eye"><span class="pupil"></span></span></span>РМАТИКА</a>
+    <nav>
         <a href="index.html">🏠 Главная</a>
-        <a href="class6.html">🐢 6 Класс</a>
-        <a href="class7.html">📘 7 Класс</a>
-        <a href="class8.html">📗 8 Класс</a>
-        <a href="class9.html" class="active">🟧 9 Класс</a>
-        <a href="class10.html">🟥 10 Класс (ЕГЭ)</a>
-        <a href="class11.html">🟣 11 Класс (ЕГЭ)</a>
-    </div>
+        <a href="class6.html">6 Класс</a>
+        <a href="class7.html">7 Класс</a>
+        <a href="class8.html">8 Класс</a>
+        <a href="class9.html" class="active">9 Класс</a>
+        <a href="class10.html">10 Класс</a>
+        <a href="class11.html">11 Класс</a>
+    </nav>
+    <a href="ege-theory.html" class="cta">📚 Вся теория ЕГЭ →</a>
+</header>
 
-    <h1>🟧 Памятки для 9 класса (Python)</h1>
-    <div class="grid">
-        <div class="card"><div class="badge">Памятка №1</div><h3>Ввод данных Python</h3><pre>s = input()  # Текст
-n = int(input())  # Целое
-x = float(input())  # Дробь</pre><p>Имя переменной: латиница, цифры (не первыми), знак `_`.</p><div class="ico">⌨️</div></div>
-        <div class="card"><div class="badge">Памятка №2</div><h3>Вывод данных (print)</h3><pre>print(x, y) # Через пробел
-print(a, b, sep='-') # Свой сепаратор
-print(x, end=' ') # Без новой строки
-print(f'Мне {age} лет') # F-строка</pre><div class="ico">📺</div></div>
-        <div class="card"><div class="badge">Памятка №3</div><h3>Арифметика Python</h3><p>• <code>/</code> — деление (результат всегда float, 4 / 2 == 2.0).</p><p>• <code>//</code> — деление нацело (округление вниз, 7 // 3 == 2).</p><p>• <code>%</code> — остаток от деления нацело (7 % 3 == 1).</p><p>• <code>**</code> — возведение в степень (2 ** 3 == 8).</p><div class="ico">➕</div></div>
-        <div class="card"><div class="badge">Памятка №4</div><h3>Сравнения и bool</h3><p>• Возвращают True или False.</p><p>• Операторы: &gt;, &lt;, &gt;=, &lt;=.</p><p>• <code>==</code> — проверка на равенство. <code>!=</code> — проверка на неравенство.</p><div class="ico">🔍</div></div>
-        <div class="card"><div class="badge">Памятка №5</div><h3>Ветвления (if-else)</h3><pre>if x > 0:
-    print('Плюс')
-elif x < 0:
-    print('Минус')
+<h1>🟧 Памятки для 9 класса (Python и ОГЭ)</h1>
+
+<div class="grid">
+    <div class="card"><div class="badge">Памятка №1</div><h3>Ввод и вывод данных</h3><p><code>input()</code> всегда считывает строку. Для работы с числами применяем <code>int()</code> или <code>float()</code>.</p><pre>a = int(input())
+print("Ответ:", a)</pre><div class="ico">⌨️</div></div>
+    <div class="card"><div class="badge">Памятка №2</div><h3>Целочисленная арифметика</h3><p>Главные операции для задач ОГЭ на разбор цифр числа:</p><pre>17 // 5  # 3 (деление нацело)
+17 % 5   # 2 (остаток от деления)
+2 ** 10  # 1024 (степень)</pre><div class="ico">➗</div></div>
+    <div class="card"><div class="badge">Памятка №3</div><h3>Условный оператор if-elif-else</h3><p>Позволяет программе принимать решения в зависимости от условий.</p><pre>if x > 0:
+    print("Положительное")
+elif x == 0:
+    print("Ноль")
 else:
-    print('Ноль')</pre><p>ВАЖНО: После условий ставится `:`, отступы в 4 пробела!</p><div class="ico">🔱</div></div>
-        <div class="card"><div class="badge">Памятка №6</div><h3>Логические операторы</h3><p>• <code>and</code> (И) — истинно, если ВСЕ условия верны.</p><p>• <code>or</code> (ИЛИ) — истинно, если ХОТЯ БЫ ОДНО верно.</p><p>• <code>not</code> (НЕ) — инвертирует логику (if not flag:).</p><div class="ico">🛡️</div></div>
-        <div class="card"><div class="badge">Памятка №7</div><h3>Цикл while</h3><pre>i = 1
-while i <= 3:
-    print(i)
-    i += 1  # Изменение счетчика!</pre><p>Выполняется, пока условие истинно.</p><div class="ico">🔄</div></div>
-        <div class="card"><div class="badge">Памятка №8</div><h3>Цикл for и range()</h3><p>• <code>range(5)</code> &rarr; 0, 1, 2, 3, 4 | <code>range(1, 5)</code> &rarr; 1, 2, 3, 4</p><p>• <code>range(1, 10, 2)</code> &rarr; 1, 3, 5, 7, 9 (с шагом)</p><p>• Обратный ход: <code>range(5, 0, -1)</code> &rarr; от 5 до 1.</p><div class="ico">🔁</div></div>
-        <div class="card"><div class="badge">Памятка №9</div><h3>break и continue</h3><p>• <code>break</code> — немедленный полный выход из текущего цикла.</p><p>• <code>continue</code> — пропуск остатка кода тела цикла и переход к следующей итерации.</p><div class="ico">🛑</div></div>
-        <div class="card"><div class="badge">Памятка №10</div><h3>Списки (list)</h3><p>• Коллекция элементов. Создание: <code>arr =</code></p><p>• Индексы с 0: <code>arr</code> &rarr; 10. С конца: <code>arr[-1]</code> &rarr; 30.</p><p>• Несуществующий индекс вызовет IndexError.</p><div class="ico">📦</div></div>
-        <div class="card"><div class="badge">Памятка №11</div><h3>Методы списков</h3><p>• <code>arr.append(x)</code> — добавить x в конец.</p><p>• <code>arr.insert(i, x)</code> — вставить x на индекс i.</p><p>• <code>arr.pop()</code> — удалить и вернуть последний (или по индексу pop(i)).</p><p>• <code>len(arr) — количество элементов.</code></p><div class="ico">🛠️</div></div>
-        <div class="card"><div class="badge">Памятка №12</div><h3>Срезы (Slices)</h3><p>• Шаблон: <code>коллекция[start:stop:step]</code></p><p>• <code>arr[1:4]</code> — индексы от 1 до 3. <code>arr[:3] — от начала до 2.</code></p><p>• <code>arr[::-1] — разворот списка/строки задом наперед!</code></p><div class="ico">✂️</div></div>
-        <div class="card"><div class="badge">Памятка №13</div><h3>Перебор списка</h3><pre># Способ 1 (без индексов):
-for elem in arr:
-    print(elem)
-
-# Способ 2 (по индексам):
-for i in range(len(arr)):
-    print(arr[i])</pre><div class="ico">🚶</div></div>
-        <div class="card"><div class="badge">Памятка №14</div><h3>Строки (str)</h3><p>• Текст (неизменяемый тип).</p><p>• Конкатенация: <code>'Пит' + 'он'</code> &rarr; <code>'Питон'</code></p><p>• Дублирование: <code>'А' * 3</code> &rarr; <code>'AAA'</code></p><p>• Поиск подстроки: <code>if 'ит' in 'Питон':</code> (True)</p><p>• Длина текста: <code>len('Привет')</code> &rarr; 6.</p><div class="ico">🔤</div></div>
-        <div class="card"><div class="badge">Памятка №15</div><h3>Методы строк</h3><p>• <code>s.upper() / s.lower()</code> — перевод регистра.</p><p>• <code>s.count(sub)</code> — подсчет вхождений подстроки.</p><p>• <code>s.find(sub)</code> — индекс первой подстроки (или -1).</p><p>• <code>s.replace(old, new)</code> — замена текста.</p><div class="ico">🔠</div></div>
-        <div class="card"><div class="badge">Памятка №16</div><h3>split и join</h3><p>• <code>s.split()</code> — режет строку по пробелам в список строк.</p><p>• <code>sep.join(list)</code> — собирает список в строку через разделитель sep: <code>'-'.join(['А', 'Б'])</code> &rarr; <code>'А-Б'</code>.</p><div class="ico">🧩</div></div>
-        <div class="card"><div class="badge">Памятка №17</div><h3>Генераторы списков</h3><pre># Квадраты от 0 до 4:
-squares = [x**2 for x in range(5)]
-
-# Ввод числового списка в строку:
-arr = list(map(int, input().split()))</pre><div class="ico">⚡</div></div>
-        <div class="card"><div class="badge">Памятка №18</div><h3>Встроенные мат. функции</h3><p>• <code>abs(x)</code> — модуль | <code>round(x, 2)</code> — округление.</p><p>• <code>min(arr) / max(arr)</code> — поиск минимума/максимума в списке.</p><p>• <code>sum(arr)</code> — сумма всех элементов числового списка.</p><div class="ico">📐</div></div>
-        <div class="card"><div class="badge">Памятка №19</div><h3>Модуль math</h3><pre>import math
-print(math.sqrt(16)) # 4.0 (корень)
-print(math.ceil(3.1)) # 4 (вверх)
-print(math.floor(3.9)) # 3 (вниз)
-print(math.pi) # 3.14159...</pre><div class="ico">📐</div></div>
-        <div class="card"><div class="badge">Памятка №20</div><h3>Функции (def)</h3><pre>def greet(name):
-    return f'Привет, {name}!'
-
-message = greet('Анна')
-print(message) # Привет, Анна!</pre><div class="ico">📦</div></div>
-    </div>
+    print("Отрицательное")</pre><div class="ico">🔀</div></div>
+    <div class="card"><div class="badge">Памятка №4</div><h3>Сложные условия</h3><p>Объединение нескольких проверок с помощью <code>and</code> (И), <code>or</code> (ИЛИ), <code>not</code> (НЕ).</p><pre>if x >= 10 and x <= 99:
+    print("Двузначное число")</pre><div class="ico">🔗</div></div>
+    <div class="card"><div class="badge">Памятка №5</div><h3>Цикл со счетчиком for</h3><p><code>range(start, stop, step)</code> перебирает числа от start до stop - 1.</p><pre>for i in range(1, 6):
+    print(i) # 1, 2, 3, 4, 5</pre><div class="ico">🔁</div></div>
+    <div class="card"><div class="badge">Памятка №6</div><h3>Цикл с условием while</h3><p>Выполняется, пока условие истинно. Важно не забыть изменять переменную внутри цикла!</p><pre>x = 5
+while x > 0:
+    print(x)
+    x -= 1</pre><div class="ico">⏳</div></div>
+    <div class="card"><div class="badge">Памятка №7</div><h3>Разбор числа на цифры (ОГЭ №15)</h3><p>Классический алгоритм получения суммы или количества цифр любого числа:</p><pre>n = int(input())
+s = 0
+while n > 0:
+    s += n % 10
+    n //= 10</pre><div class="ico">🔢</div></div>
+    <div class="card"><div class="badge">Памятка №8</div><h3>Поиск максимума и минимума</h3><p>Начальное значение для максимума ставим меньше любого возможного числа, для минимума — больше.</p><pre>mx = -100000
+for i in range(n):
+    x = int(input())
+    if x > mx: mx = x</pre><div class="ico">🏆</div></div>
+    <div class="card"><div class="badge">Памятка №9</div><h3>Списки (массивы)</h3><p>Хранят набор элементов. Индексация начинается с <strong>0</strong>, последний элемент — <strong>-1</strong>.</p><pre>a = [10, 20, 30, 40]
+print(a[0], a[-1]) # 10 40</pre><div class="ico">📋</div></div>
+    <div class="card"><div class="badge">Памятка №10</div><h3>Ввод списка с клавиатуры</h3><p>Считывание строки чисел через пробел и превращение её в список целых чисел:</p><pre>a = [int(x) for x in input().split()]</pre><div class="ico">📥</div></div>
+    <div class="card"><div class="badge">Памятка №11</div><h3>Функции для списков</h3><p>Встроенные инструменты для быстрой обработки числовых последовательностей:</p><pre>len(a) # длина списка
+sum(a) # сумма элементов
+min(a), max(a) # мин и макс</pre><div class="ico">🧰</div></div>
+    <div class="card"><div class="badge">Памятка №12</div><h3>Методы изменения списка</h3><p>Добавление, удаление и сортировка элементов:</p><pre>a.append(50) # добавить в конец
+a.pop()      # удалить последний
+a.sort()     # сортировать по возр.</pre><div class="ico">✏️</div></div>
+    <div class="card"><div class="badge">Памятка №13</div><h3>Срезы (Slices)</h3><p>Извлечение части строки или списка: <code>a[начало : конец : шаг]</code>.</p><pre>s = "ИНФОРМАТИКА"
+print(s[0:4])  # ИНФО
+print(s[::-1]) # перевернуть строку</pre><div class="ico">✂️</div></div>
+    <div class="card"><div class="badge">Памятка №14</div><h3>Методы строк</h3><p>Полезные функции для анализа текста:</p><pre>s.count('а') # сколько раз встречается
+s.find('о')  # индекс первого вхождения
+s.replace(' ', '_') # замена</pre><div class="ico">🔤</div></div>
+    <div class="card"><div class="badge">Памятка №15</div><h3>Проверка регистра и цифр</h3><p>Методы возвращают <code>True</code> или <code>False</code>:</p><pre>"123".isdigit() # True (только цифры)
+"abc".isalpha() # True (только буквы)
+s.upper(), s.lower() # регистр</pre><div class="ico">🔍</div></div>
+    <div class="card"><div class="badge">Памятка №16</div><h3>Генераторы списков</h3><p>Компактный способ создать список с фильтрацией по условию:</p><pre>even = [x for x in a if x % 2 == 0]</pre><div class="ico">⚡</div></div>
+    <div class="card"><div class="badge">Памятка №17</div><h3>Собственные функции (def)</h3><p>Позволяют вынести повторяющийся кусок кода в отдельный блок:</p><pre>def is_even(n):
+    return n % 2 == 0</pre><div class="ico">🧩</div></div>
+    <div class="card"><div class="badge">Памятка №18</div><h3>Перевод систем счисления</h3><p>Встроенные функции перевода из 10-й СС и обратно:</p><pre>bin(10)[2:]    # '1010'
+oct(10)[2:]    # '12'
+hex(10)[2:]    # 'a'
+int('1010', 2) # 10</pre><div class="ico">🔄</div></div>
+    <div class="card"><div class="badge">Памятка №19</div><h3>Форматированный вывод (f-строки)</h3><p>Удобная подстановка переменных прямо внутрь текста:</p><pre>name = "Иван"
+score = 5
+print(f"Ученик {name}: оценка {score}")</pre><div class="ico">💬</div></div>
+    <div class="card"><div class="badge">Памятка №20</div><h3>Шаблон ОГЭ №15.2</h3><p>Считывание последовательности чисел, оканчивающейся нулём:</p><pre>k = 0
+x = int(input())
+while x != 0:
+    if x % 3 == 0: k += 1
+    x = int(input())
+print(k)</pre><div class="ico">🎯</div></div>
+</div>
+<footer>Разработчик справочника: <strong>Гаязова Э.В.</strong> | © 2026 Все права защищены.</footer>
+<script>
+document.addEventListener('mousemove', e => {
+    document.querySelectorAll('.eye').forEach(eye => {
+        const r = eye.getBoundingClientRect();
+        const a = Math.atan2(e.clientY - (r.top + r.height/2), e.clientX - (r.left + r.width/2));
+        const d = Math.min(4, Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2)));
+        eye.querySelector('.pupil').style.transform = `translate(calc(-50% + ${Math.cos(a)*d}px), calc(-50% + ${Math.sin(a)*d}px))`;
+    });
+});
+</script>
 </body>
 </html>
+

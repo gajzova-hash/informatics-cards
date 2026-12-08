@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вся теория для ЕГЭ по информатике — Справочник</title>
+    <style>
+        :root { --bg: #FFFDF7; --dark: #1E293B; --yellow: #FFD23F; --clr: #F59E0B; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--dark); margin: 0; padding: 0; line-height: 1.5; }
+        header { background: #FFF; border-bottom: 3px solid var(--dark); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 100; }
+        .logo { display: flex; align-items: center; font-size: 22px; font-weight: 900; text-decoration: none; color: var(--dark); }
+        .eyes { display: inline-flex; gap: 3px; margin: 0 3px; }
+        .eye { width: 22px; height: 26px; background: #FFF; border: 3px solid var(--dark); border-radius: 50%; position: relative; overflow: hidden; }
+        .pupil { width: 9px; height: 9px; background: var(--dark); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        nav { display: flex; flex-wrap: wrap; gap: 6px; }
+        nav a { text-decoration: none; color: var(--dark); font-weight: 700; padding: 7px 11px; border-radius: 8px; border: 2px solid transparent; font-size: 14px; }
+        nav a:hover { background: #F1F5F9; border-color: var(--dark); }
+        .cta { background: var(--yellow); color: var(--dark); font-weight: 800; text-decoration: none; padding: 9px 16px; border-radius: 10px; border: 3px solid var(--dark); box-shadow: 3px 3px 0 var(--dark); font-size: 14px; }
+        .container { max-width: 1150px; margin: 30px auto; padding: 0 20px; }
+        .hero { text-align: center; background: #FFF7D6; border: 3px solid var(--dark); border-radius: 16px; padding: 26px 20px; box-shadow: 6px 6px 0 var(--dark); margin-bottom: 25px; }
+        .hero h1 { margin: 0 0 8px; font-size: 28px; font-weight: 900; }
+        .hero p { margin: 0; color: #334155; font-size: 15.5px; }
+        .toc { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 35px; }
+        .toc a { background: #FFF; border: 2px solid var(--dark); color: var(--dark); padding: 8px 14px; border-radius: 10px; text-decoration: none; font-size: 13.5px; font-weight: 800; box-shadow: 3px 3px 0 var(--dark); transition: 0.15s; }
+        .toc a:hover { background: var(--yellow); transform: translate(-1px, -1px); }
+        .sec-title { font-size: 22px; font-weight: 900; background: #FFF; display: inline-block; padding: 8px 16px; border: 3px solid var(--dark); border-left: 8px solid #EF4444; border-radius: 10px; box-shadow: 4px 4px 0 var(--dark); margin: 35px 0 18px; }
+        .sec-title.purple { border-left-color: #8B5CF6; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        .card { background: #FFF; border-radius: 14px; padding: 20px; border: 3px solid var(--dark); border-top: 8px solid #EF4444; box-shadow: 5px 5px 0 var(--dark); }
+        .card.purple { border-top-color: #8B5CF6; }
+        .card h3 { margin: 0 0 12px; font-size: 18px; border-bottom: 2px dashed #E2E8F0; padding-bottom: 6px; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+        th, td { border: 2px solid var(--dark); padding: 8px 10px; text-align: left; }
+        th { background: #FFF7D6; font-weight: 800; }
+        code, pre { background: #1E293B; color: #F8FAFC; border-radius: 6px; font-family: 'Consolas', monospace; font-size: 13px; }
+        code { padding: 2px 6px; }
+        pre { padding: 12px; overflow-x: auto; margin: 10px 0; }
+        .f-box { background: #FEE2E2; border: 2px solid var(--dark); color: #991B1B; padding: 10px; border-radius: 8px; font-weight: 800; text-align: center; margin: 10px 0; }
+        .ip-box { background: #F3E8FF; border: 2px solid var(--dark); color: #581C87; padding: 12px; border-radius: 8px; margin: 10px 0; font-size: 14.5px; }
+        .back-row { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin: 45px 0 20px; }
+        .btn-back { padding: 11px 20px; border-radius: 10px; border: 3px solid var(--dark); font-weight: 800; text-decoration: none; color: #FFF; box-shadow: 4px 4px 0 var(--dark); }
+        .b-red { background: #EF4444; } .b-purp { background: #8B5CF6; } .b-dark { background: var(--dark); }
+        footer { text-align: center; padding: 25px; margin-top: 40px; border-top: 3px solid var(--dark); background: #FFF; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">ИНФ<span class="eyes"><span class="eye"><span class="pupil"></span></span><span class="eye"><span class="pupil"></span></span></span>РМАТИКА</a>
+    <nav>
+        <a href="index.html">🏠 Главная</a>
+        <a href="class6.html">6 Класс</a>
+        <a href="class7.html">7 Класс</a>
+        <a href="class8.html">8 Класс</a>
+        <a href="class9.html">9 Класс</a>
+        <a href="class10.html">10 Класс</a>
+        <a href="class11.html">11 Класс</a>
+    </nav>
+    <a href="ege-theory.html" class="cta">📚 Вся теория ЕГЭ</a>
+</header>
+
+<div class="container">
+    <div class="hero">
+        <h1>📚 Полный теоретический справочник ЕГЭ</h1>
+        <p>Алгебра логики, комбинаторика, кодирование информации, формулы Excel, база Python и гайд по IP-адресам</p>
+    </div>
+
+    <div class="toc">
+        <a href="#logic">1. Алгебра логики (№2, №15)</a>
+        <a href="#comb">2. Комбинаторика (№8)</a>
+        <a href="#coding">3. Кодирование и СС (№4, №7, №11, №14)</a>
+        <a href="#excel">4. Формулы Excel (№9, №18)</a>
+        <a href="#python">5. База Python и строки (№5, №12, №24)</a>
+        <a href="#networks">6. IP-адреса и маски (№13)</a>
+    </div>
+
+    <h2 class="sec-title" id="logic">1. Алгебра логики (Задания №2 и №15)</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Логические операции в Python</h3>
+            <table>
+                <tr><th>Знак</th><th>Python</th><th>Значение</th></tr>
+                <tr><td>¬A, A̅</td><td><code>not()</code></td><td>не A (инверсия)</td></tr>
+                <tr><td>A ∧ B</td><td><code>and</code></td><td>А и В (конъюнкция)</td></tr>
+                <tr><td>A ∨ B</td><td><code>or</code></td><td>А или В (дизъюнкция)</td></tr>
+                <tr><td>A → B</td><td><code>&lt;=</code></td><td>импликация (следование)</td></tr>
+                <tr><td>A ≡ B</td><td><code>==</code></td><td>эквивалентность</td></tr>
+            </table>
+        </div>
+        <div class="card">
+            <h3>Логические аксиомы</h3>
+            <table>
+                <tr><th>Конъюнкция (И)</th><th>Дизъюнкция (ИЛИ)</th></tr>
+                <tr><td>A ∧ 1 = A</td><td>A ∨ 1 = 1</td></tr>
+                <tr><td>A ∧ 0 = 0</td><td>A ∨ 0 = A</td></tr>
+                <tr><td>A ∧ A = A</td><td>A ∨ A = A</td></tr>
+                <tr><td>A ∧ ¬A = 0</td><td>A ∨ ¬A = 1</td></tr>
+            </table>
+        </div>
+        <div class="card" style="grid-column: 1 / -1;">
+            <h3>Основные законы алгебры логики</h3>
+            <table>
+                <tr><th>Закон</th><th>Формула</th></tr>
+                <tr><td>Двойного отрицания</td><td>¬(¬A) = A</td></tr>
+                <tr><td>Дистрибутивности</td><td>A ∨ (B ∧ C) = (A ∨ B) ∧ (A ∨ C); &nbsp; A ∧ (B ∨ C) = (A ∧ B) ∨ (A ∧ C)</td></tr>
+                <tr><td>Поглощения</td><td>A ∨ (A ∧ B) = A; &nbsp; A ∧ (A ∨ B) = A</td></tr>
+                <tr><td>Контрапозиции</td><td>A → B = ¬A ∨ B</td></tr>
+                <tr><td>Де Моргана</td><td>¬(A ∧ B) = ¬A ∨ ¬B; &nbsp; ¬(A ∨ B) = ¬A ∧ ¬B</td></tr>
+                <tr><td>Склеивания</td><td>(A ∨ B) ∧ (¬A ∨ B) = B; &nbsp; (A ∧ B) ∨ (¬A ∧ B) = B</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <h2 class="sec-title" id="comb">2. Комбинаторика (Задание №8)</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Правила суммы и произведения</h3>
+            <p><strong>Правило суммы:</strong> если действие A выполняется <em>m</em> способами, а несовместное с ним действие B — <em>n</em> способами, то выполнить A или B можно <strong>n + m</strong> способами.</p>
+            <p><strong>Правило произведения:</strong> если нужно последовательно выполнить <em>k</em> действий, то общее число комбинаций:</p>
+            <div class="f-box">N = n₁ · n₂ · n₃ · ... · nₖ</div>
+        </div>
+        <div class="card">
+            <h3>Основные формулы комбинаторики</h3>
+            <ul style="padding-left: 18px; font-size: 14.5px;">
+                <li><strong>Перестановки:</strong> Pₙ = n!</li>
+                <li><strong>Перестановки с повторениями:</strong> Pₖ(n₁...nₖ) = n! / (n₁! · n₂! · ... · nₖ!)</li>
+                <li><strong>Сочетания (порядок не важен):</strong> Cₙᵏ = n! / ((n - k)! · k!)</li>
+                <li><strong>Сочетания с повторениями:</strong> C̅ₙᵏ = (k + n - 1)! / ((n - 1)! · k!)</li>
+                <li><strong>Размещения (порядок важен):</strong> Aₙᵏ = n! / (n - k)!</li>
+                <li><strong>Размещения с повторениями:</strong> A̅ₙᵏ = nᵏ</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="sec-title" id="coding">3. Кодирование и Системы счисления</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Формулы кодирования (№4, №7, №11)</h3>
+            <p><strong>Графика:</strong> <code>V = X · Y · i</code> (бит), где X, Y — разрешение, i — глубина цвета (N = 2ⁱ).</p>
+            <p><strong>Звук:</strong> <code>V = f · t · i · k</code> (бит), где f — частота (Гц), t — время (с), i — глубина (бит), k — каналы.</p>
+            <p><strong>Формула Хартли:</strong> <code>N = 2ⁱ</code> или <code>i = log₂N</code>.</p>
+            <p><strong>Скорость передачи:</strong> <code>U = V / t</code> (бит/с).</p>
+        </div>
+ <div class="card">
+            <h3>Перевод СС вручную и в Python (№14)</h3>
+            <p><strong>В 10-ю СС:</strong> сумма произведений цифр на основание в степени разряда (справа налево с 0): <code>10011₂ = 1·2⁴ + 1·2¹ + 1·2⁰ = 19₁₀</code>.</p>
+            <pre>int('10000000', 2) # Из 2-й в 10-ю (128)
+bin(a)[2:]         # Из 10-й в 2-ю (без 0b)
+oct(a)[2:]         # Из 10-й в 8-ю (без 0o)
+hex(a)[2:]         # Из 10-й в 16-ю (без 0x)</pre>
+        </div>
+    </div>
+
+    <h2 class="sec-title" id="excel">4. Основные формулы Excel (№9 и №18)</h2>
+    <div class="card">
+        <table>
+            <tr><th>Excel (РУС)</th><th>ENG</th><th>Назначение</th><th>Пример</th></tr>
+            <tr><td><strong>СУММ</strong></td><td>SUM</td><td>Сумма всех чисел в диапазоне</td><td><code>=СУММ(A2:A4)</code></td></tr>
+            <tr><td><strong>СЧЁТ</strong></td><td>COUNT</td><td>Количество числовых ячеек</td><td><code>=СЧЁТ(A5:A8)</code></td></tr>
+            <tr><td><strong>СРЗНАЧ</strong></td><td>AVERAGE</td><td>Среднее арифметическое</td><td><code>=СРЗНАЧ(A2:A6)</code></td></tr>
+            <tr><td><strong>МАКС / МИН</strong></td><td>MAX / MIN</td><td>Наибольшее / наименьшее значение</td><td><code>=МАКС(A2:A6)</code></td></tr>
+            <tr><td><strong>ЕСЛИ</strong></td><td>IF</td><td>Проверка условия и выбор результата</td><td><code>=ЕСЛИ(A2&gt;B2; "Да"; "Нет")</code></td></tr>
+            <tr><td><strong>СУММЕСЛИ</strong></td><td>SUMIF</td><td>Сумма ячеек по условию</td><td><code>=СУММЕСЛИ(A1:A10; "&gt;50")</code></td></tr>
+        </table>
+    </div>
+
+    <h2 class="sec-title" id="python">5. Базовый синтаксис Python (№5, №12, №24)</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Разбор числа на цифры (while)</h3>
+            <pre>x = int(input())
+s = 0
+while x &gt; 0:
+    s += x % 10 # Последняя цифра
+    x //= 10    # Отбрасываем её
+print(s)</pre>
+        </div>
+        <div class="card">
+            <h3>Строки и срезы</h3>
+            <pre>s = 'abacdefabc'
+s.find('a', 1, 4)      # Индекс с начала (2)
+s.rfind('a')           # Индекс с конца (7)
+s.count('a')           # Количество (3)
+s.replace('a', '*', 2) # Заменить 2 раза
+s[1:4]                 # Срез 'bac'</pre>
+        </div>
+    </div>
+
+    <h2 class="sec-title purple" id="networks">6. Гайд по IP-адресам и маскам (Задание №13 ЕГЭ)</h2>
+    <div class="grid">
+        <div class="card purple">
+            <h3>Октеты и структура IPv4</h3>
+            <p><strong>IP-адрес</strong> состоит из 4 чисел (октетов) по <strong>8 бит</strong> каждое, разделенных точками (значения от <strong>0 до 255</strong>).</p>
+            <div class="ip-box">
+                IP делится маской на две части:<br>
+                1. <strong>Адрес сети</strong> (определяется <strong>1</strong> в маске)<br>
+                2. <strong>Номер устройства / узла</strong> (определяется <strong>0</strong> в маске)
+            </div>
+        </div>
+        <div class="card purple">
+            <h3>Адрес сети и число хостов</h3>
+            <p><strong>Адрес сети</strong> = побитовое <strong>И</strong> (<code>1 И 1 = 1</code>) между IP и маской:</p>
+            <pre>IP:    162.198.0.157   -&gt; ...10011101
+Маска: 255.255.255.224 -&gt; ...11100000
+Сеть:  162.198.0.128   -&gt; ...10000000</pre>
+            <p>В конце маски <strong>5 нулей</strong> → <code>2⁵ = 32</code> комбинации. Подключить можно <code>32 - 2 = 30</code> устройств (исключаем адрес сети <code>...00000</code> и широковещательный <code>...11111</code>).</p>
+        </div>
+    </div>
+
+    <div class="back-row">
+        <a href="class10.html" class="btn-back b-red">← К 10 классу</a>
+        <a href="class11.html" class="btn-back b-purp">← К 11 классу</a>
+        <a href="index.html" class="btn-back b-dark">🏠 На главную</a>
+    </div>
+</div>
+
+<footer>Разработчик справочника: <strong>Гаязова Э.В.</strong> | © 2026 Все права защищены.</footer>
+
+<script>
+document.addEventListener('mousemove', e => {
+    document.querySelectorAll('.eye').forEach(eye => {
+        const r = eye.getBoundingClientRect();
+        const a = Math.atan2(e.clientY - (r.top + r.height/2), e.clientX - (r.left + r.width/2));
+        const d = Math.min(4, Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2)));
+        eye.querySelector('.pupil').style.transform = `translate(calc(-50% + ${Math.cos(a)*d}px), calc(-50% + ${Math.sin(a)*d}px))`;
+    });
+});
+</script>
+</body>
+</html>
