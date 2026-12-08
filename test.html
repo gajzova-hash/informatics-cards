@@ -21,22 +21,17 @@
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 14px; }
         input[type="text"], select { width: 100%; padding: 11px; border: 2px solid var(--dark); border-radius: 8px; font-size: 15px; background: #FFFDF7; }
-        input[type="text"]:focus, select:focus { outline: none; background: #FFF; box-shadow: 3px 3px 0 var(--clr); }
-        button { width: 100%; padding: 14px; background: var(--clr); color: #FFF; border: 3px solid var(--dark); border-radius: 10px; font-size: 16px; cursor: pointer; font-weight: 800; margin-top: 15px; box-shadow: 4px 4px 0 var(--dark); transition: 0.15s; }
-        button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--dark); }
-        .hidden { display: none; }
+        button { width: 100%; padding: 14px; background: var(--clr); color: #FFF; border: 3px solid var(--dark); border-radius: 10px; font-size: 16px; cursor: pointer; font-weight: 800; margin-top: 15px; box-shadow: 4px 4px 0 var(--dark); }
+        .hidden { display: none !important; }
         .task { background: #F8FAFC; border: 2px solid var(--dark); border-left: 6px solid var(--clr); padding: 16px; margin-bottom: 16px; border-radius: 10px; }
         .variant-info { color: #475569; text-align: center; margin-bottom: 18px; font-weight: 800; }
         .result-box { text-align: center; padding: 25px; border-radius: 12px; margin-bottom: 20px; border: 3px solid var(--dark); }
-        .grade-5 { background: #DCFCE7; color: #166534; }
-        .grade-4 { background: #DBEAFE; color: #1E40AF; }
-        .grade-3 { background: #FEF9C3; color: #854D0E; }
-        .grade-2 { background: #FEE2E2; color: #991B1B; }
+        .grade-5 { background: #DCFCE7; color: #166534; } .grade-4 { background: #DBEAFE; color: #1E40AF; }
+        .grade-3 { background: #FEF9C3; color: #854D0E; } .grade-2 { background: #FEE2E2; color: #991B1B; }
         .grade-val { font-size: 60px; font-weight: 900; margin: 10px 0; line-height: 1; }
         .loader { display: none; text-align: center; font-weight: 800; color: var(--clr); margin-top: 15px; }
         .review-item { padding: 12px 15px; margin-top: 8px; border-radius: 8px; font-size: 14.5px; border: 2px solid var(--dark); text-align: left; }
-        .review-correct { background: #DCFCE7; color: #166534; }
-        .review-wrong { background: #FEE2E2; color: #991B1B; }
+        .review-correct { background: #DCFCE7; color: #166534; } .review-wrong { background: #FEE2E2; color: #991B1B; }
         .notice { background: #FFF7D6; border: 2px solid var(--dark); border-left: 6px solid var(--yellow); padding: 14px; margin-bottom: 22px; font-size: 14px; border-radius: 8px; }
         .back-links { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
         .back-link { color: var(--dark); text-decoration: none; font-weight: 800; padding: 8px 14px; border: 2px solid var(--dark); border-radius: 8px; background: #F1F5F9; }
@@ -44,7 +39,6 @@
     </style>
 </head>
 <body>
-
 <header>
     <a href="index.html" class="logo">ИНФ<span class="eyes"><span class="eye"><span class="pupil"></span></span><span class="eye"><span class="pupil"></span></span></span>РМАТИКА</a>
     <div class="nav-right">
@@ -52,26 +46,18 @@
         <a href="index.html" class="btn-nav">🏠 На главную</a>
     </div>
 </header>
-
 <div class="container" id="auth-block">
     <h2>Вход в систему тестирования</h2>
     <p style="text-align:center; color:#475569; margin-bottom: 22px;">Заполните данные для генерации индивидуального варианта</p>
     <form id="auth-form">
         <div class="form-group"><label>Город / Населенный пункт</label><input type="text" id="city" required placeholder="Например, Асбест"></div>
         <div class="form-group"><label>Образовательное учреждение (Школа)</label><input type="text" id="school" required placeholder="Например, МБОУ СОШ №1"></div>
-        <div class="form-group">
-            <label>Класс и Литера</label>
-            <div style="display: flex; gap: 10px;">
-                <select id="class-num" style="width: 35%;" required><option value="8">8 класс</option></select>
-                <input type="text" id="class-lit" style="width: 65%;" placeholder="Буква класса (например, А)" required autocomplete="off">
-            </div>
-        </div>
+        <div class="form-group"><label>Класс и Литера</label><div style="display:flex; gap:10px;"><select id="class-num" style="width:35%;" required><option value="8">8 класс</option></select><input type="text" id="class-lit" style="width:65%;" placeholder="Буква класса (например, А)" required></div></div>
         <div class="form-group"><label>Фамилия</label><input type="text" id="lastname" required placeholder="Введите фамилию"></div>
         <div class="form-group"><label>Имя</label><input type="text" id="firstname" required placeholder="Введите имя"></div>
         <button type="submit">Начать тест →</button>
     </form>
 </div>
-
 <div class="container hidden" id="test-block">
     <h2>Проверочная работа по системам счисления</h2>
     <div class="variant-info" id="variant-title">Вариант №--</div>
@@ -161,28 +147,18 @@ document.getElementById('test-form').addEventListener('submit', function(e) {
     else if (correctCount === 4) { grade = 4; gradeText = "Хорошо"; styleClass = "grade-4"; }
     else if (correctCount === 3) { grade = 3; gradeText = "Удовлетворительно"; styleClass = "grade-3"; }
 
-    const finalReport = {
-        ...studentData,
-        variant: currentVariant,
-        answers: studentAnswers.join(', '),
-        score: correctCount,
-        grade: grade
-    };
+    const finalReport = { ...studentData, variant: currentVariant, answers: studentAnswers.join(', '), score: correctCount, grade: grade };
+    const googleScriptUrl = 'https://google.com';
 
-    const googleScriptUrl = 'https://script.google.com/macros/s/AKfycby2JN8CZ5QnUIreXYULSSQ6ETKda2fiUSSG4KUDedEO_OsjnqijDFdPRptYCVgegHoVpA/exec';
-
-    fetch(googleScriptUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(finalReport)
-    }).finally(() => {
+    fetch(googleScriptUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(finalReport) })
+    .finally(() => {
         document.getElementById('test-block').classList.add('hidden');
         document.getElementById('result-block').classList.remove('hidden');
         document.getElementById('result-wrapper').innerHTML = '<div class="result-box ' + styleClass + '"><div style="font-size:16px; font-weight:800; text-transform:uppercase;">Ваша оценка по ФГОС</div><div class="grade-val">«' + grade + '»</div><div style="font-size:20px; font-weight:800; margin-bottom:10px;">' + gradeText + '</div><div>Правильных ответов: <b>' + correctCount + ' из 6</b></div></div><p style="color:#475569; font-size:14px;">Результаты успешно сохранены в таблицу учителя.</p>';
         document.getElementById('answers-review').innerHTML = reviewHTML;
         window.scrollTo(0, 0);
     });
+});
 
 function resetTestForNewAttempt() {
     studentData = {};
